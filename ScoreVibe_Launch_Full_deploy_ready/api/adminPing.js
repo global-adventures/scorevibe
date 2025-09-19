@@ -1,0 +1,1 @@
+export default async function handler(req,res){const ok=req.query?.pw===process.env.ADMIN_PASSWORD;res.status(ok?200:401).json({ok});}

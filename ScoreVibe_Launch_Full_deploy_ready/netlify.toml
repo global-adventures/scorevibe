@@ -1,0 +1,23 @@
+[build]
+  functions = "api"   # tells Netlify your serverless functions live in /api
+  publish = "."       # serve your index.html and assets from the project root
+
+[functions]
+  node_bundler = "esbuild"
+
+[functions."fetchResults"]
+  schedule = "0 * * * *"
+
+[functions."awardPerfectScores"]
+  schedule = "0 22 * * 0"
+
+[functions."distributePrizes"]
+  schedule = "5 22 * * 0"
+
+[functions."monthlyPayouts"]
+  schedule = "0 12 1 * *"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200

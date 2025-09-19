@@ -1,0 +1,1 @@
+window.ScoreVibeEnv={ready:false};async function loadEnv(){if(window.ScoreVibeEnv.ready)return window.ScoreVibeEnv;const r=await fetch('/api/env');const e=await r.json();window.ScoreVibeEnv={...e,ready:true};return window.ScoreVibeEnv;}

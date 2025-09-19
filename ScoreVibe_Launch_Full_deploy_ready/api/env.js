@@ -1,0 +1,1 @@
+export default async function handler(req,res){const {SUPABASE_URL,SUPABASE_ANON_KEY,FOOTBALL_SEASON}=process.env;res.status(200).json({SUPABASE_URL,SUPABASE_ANON_KEY,FOOTBALL_SEASON});}

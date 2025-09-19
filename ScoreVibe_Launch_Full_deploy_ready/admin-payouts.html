@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ScoreVibe Admin - Payouts</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<header class="header"><h1 class="title">ScoreVibe — Admin Payouts</h1></header>
+<main class="container">
+  <section class="card"><h2>Payouts Dashboard</h2>
+    <div id="auth"><input id="admin-pass" type="password" placeholder="Admin Password"/>
+    <button class="btn" onclick="exportCSV()">Export CSV</button></div>
+    <p class="legend">Exports monthly qualified winners with payout details.</p>
+  </section>
+</main>
+<script>
+async function exportCSV(){
+  const pw=document.getElementById('admin-pass').value.trim(); if(!pw) return alert('Enter admin password');
+  const r=await fetch('/api/exportFanStats?pw='+encodeURIComponent(pw));
+  if(!r.ok){alert('Unauthorized');return;}
+  const blob=await r.blob(); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='payouts.csv'; a.click(); URL.revokeObjectURL(url);
+}
+</script>
+</body></html>

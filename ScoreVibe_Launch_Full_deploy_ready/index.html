@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ScoreVibe — Predict & Win</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="bg"></div><div class="scrim"></div>
+  <header class="header">
+    <div class="brand">
+      <img src="assets/scorevibe-logo.svg" class="logo" alt="ScoreVibe"/>
+      <div>
+        <h1 class="title">ScoreVibe</h1>
+        <p class="subtitle">UCL (5) • EPL (3) • LaLiga (1) • Serie A (1)</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero card">
+    <h2>FIFA World Cup 2026 — Big Prizes Coming!</h2>
+    <div id="wc-count" class="countdown">
+      <div class="cd"><div id="cd-d">--</div><div>Days</div></div>
+      <div class="cd"><div id="cd-h">--</div><div>Hours</div></div>
+      <div class="cd"><div id="cd-m">--</div><div>Mins</div></div>
+      <div class="cd"><div id="cd-s">--</div><div>Secs</div></div>
+    </div>
+    <div class="socials">
+      <a href="https://instagram.com/scorevibe_" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="admin.html" title="Admin"><i class="fa-solid fa-user-shield"></i></a>
+    </div>
+  </section>
+
+  <nav class="nav">
+    <button class="tab active" data-tab="home">Home</button>
+    <button class="tab" data-tab="mypicks">My Predictions</button>
+    <button class="tab" data-tab="goalweek">Goal of the Week</button>
+    <button class="tab" data-tab="faninsight">Fan Insight</button>
+    <button class="tab" data-tab="account">Account</button>
+  </nav>
+
+  <main class="container">
+    <section id="home" class="tabpane">
+      <section class="card">
+        <div class="section-head"><h2>Champions League — Top 5</h2><span class="pill">Season 2025</span></div>
+        <div id="ucl-matches" class="matches"></div>
+      </section>
+      <section class="card">
+        <div class="section-head"><h2>Domestic — EPL(3) + LaLiga(1) + Serie A(1)</h2><span class="pill">Season 2025</span></div>
+        <div id="domestic-matches" class="matches"></div>
+      </section>
+      <section class="card">
+        <div class="section-head"><h2>Leaderboards</h2><span class="pill">Live</span></div>
+        <div class="grid2">
+          <div>
+            <h3>Domestic</h3>
+            <div id="domestic-leaderboard"></div>
+            <div class="legend">Prize split: 1st 40% ($20), 2nd 25% ($12.50), 3rd 15% ($7.50), 4th 12% ($6), 5th 8% ($4). Ties split combined share equally.</div>
+          </div>
+          <div>
+            <h3>UCL</h3>
+            <div id="ucl-leaderboard"></div>
+            <div class="legend">Prize split: 1st 40% ($20), 2nd 25% ($12.50), 3rd 15% ($7.50), 4th 12% ($6), 5th 8% ($4). Ties split combined share equally.</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="mypicks" class="tabpane hidden">
+      <section class="card"><h2>My Predictions</h2><div id="my-predictions"></div></section>
+    </section>
+
+    <section id="goalweek" class="tabpane hidden">
+      <section class="card">
+        <h2>Goal of the Week</h2>
+        <p class="legend">Paste YouTube IDs in <code>goal.js</code> later. Voting stays active.</p>
+        <div class="grid2" id="goal-videos">
+          <div><iframe id="vid1" width="100%" height="200" src="" frameborder="0" allowfullscreen></iframe><button class="btn" onclick="voteGoal(1)">Vote</button></div>
+          <div><iframe id="vid2" width="100%" height="200" src="" frameborder="0" allowfullscreen></iframe><button class="btn" onclick="voteGoal(2)">Vote</button></div>
+          <div><iframe id="vid3" width="100%" height="200" src="" frameborder="0" allowfullscreen></iframe><button class="btn" onclick="voteGoal(3)">Vote</button></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="faninsight" class="tabpane hidden">
+      <section class="card">
+        <div class="section-head"><h2>Fan Insight</h2><span class="pill">Stats • Trends</span></div>
+<p class="legend" style="margin:8px 0 0">
+  Fan Insight is <b>analytics‑only</b> for now. We show accuracy, popular picks, and engagement trends.
+  Text posts are disabled to keep things clean and fair. 🙌
+</p>
+        <div class="grid2">
+          <div>
+            <h3>Your Accuracy</h3>
+            <div class="stat">Overall <div class="progress"><span id="acc-over" style="width:0%"></span></div><span id="acc-over-t" class="tiny">0%</span></div>
+            <div class="stat">Exact <div class="progress"><span id="acc-exact" style="width:0%"></span></div><span id="acc-exact-t" class="tiny">0%</span></div>
+            <div class="tiny" id="acc-meta">0 correct • 0 exact • 0 total</div>
+            <h3 style="margin-top:12px;">Prediction Timing (last 14 days)</h3>
+            <div id="timing-bars"></div>
+          </div>
+          <div>
+            <h3>Popular Picks (recent)</h3>
+            <div id="popular-picks"></div>
+            <button class="btn" onclick="exportFanStats()">Export CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Posting UI removed as requested -->
+      <!-- Latest insights list hidden since free text is disabled -->
+    </section>
+
+    <section id="account" class="tabpane hidden">
+      <section class="card">
+        <h2>Sign up / Login</h2>
+        <div>
+          <input id="su-username" placeholder="Username"/>
+          <input id="su-email" type="email" placeholder="Email"/>
+          <input id="su-password" type="password" placeholder="Password"/>
+          <input id="su-ref" placeholder="Referral code (optional)"/>
+          <button class="btn" onclick="signup()">Sign up</button>
+        </div>
+        <div style="margin-top:10px">
+          <input id="li-email" type="email" placeholder="Email"/>
+          <input id="li-password" type="password" placeholder="Password"/>
+          <button class="btn" onclick="login()">Login</button>
+        </div>
+        <p id="profile"></p>
+      </section>
+
+      <section class="card">
+        <h2>Prize History</h2>
+        <div id="prize-history">Login to view.</div>
+      </section>
+
+      <section class="card">
+        <h2>Payout Settings</h2>
+        <p class="legend" id="payout-note">Payout settings are only available to qualified winners. We’ll email you automatically if you qualify at month end.</p>
+        <div id="payout-form" class="hidden">
+          <div>
+            <label><input type="radio" name="pmethod" value="paypal" checked/> PayPal</label>
+            <label><input type="radio" name="pmethod" value="mobile_money" /> Mobile Money</label>
+          </div>
+          <div id="paypal-fields">
+            <input id="pp-email" type="email" placeholder="PayPal Email"/>
+            <input id="pp-username" placeholder="PayPal Username"/>
+          </div>
+          <div id="mm-fields" class="hidden">
+            <input id="mm-number" placeholder="Mobile Money Number"/>
+            <input id="mm-name" placeholder="Registered Name"/>
+          </div>
+          <button class="btn" onclick="savePayout()">Save payout info</button>
+          <p id="payout-status"></p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">© ScoreVibe • <a href="https://instagram.com/scorevibe" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a> • <a href="admin.html" title="Admin"><i class="fa-solid fa-user-shield"></i></a></footer>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script src="goal.js"></script>
+  <script src="fan.js"></script>
+  <script>
+    const target = new Date(Date.UTC(2026,5,11,0,0,0));
+    function tick(){const now=new Date();const diff=target-now;
+      if(diff<=0){document.getElementById('wc-count').innerHTML='<b>It\'s here!</b>';return;}
+      const d=Math.floor(diff/86400000), h=Math.floor(diff%86400000/3600000), m=Math.floor(diff%3600000/60000), s=Math.floor(diff%60000/1000);
+      document.getElementById('cd-d').textContent=d;document.getElementById('cd-h').textContent=h;document.getElementById('cd-m').textContent=m;document.getElementById('cd-s').textContent=s;
+    } setInterval(tick,1000); tick();
+  </script>
+</body>
+</html>
